@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Missing Piece</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Tajawal:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--g:#C49A55;--c:#E8C58A;--i:#F5EBDD;--b:#541526}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#10070A;color:var(--i);font:300 1.1rem/2 Tajawal,sans-serif;height:100dvh;overflow:hidden;color-scheme:dark}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+section{position:fixed;inset:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:70px 22px 40px;text-align:center;opacity:0;visibility:hidden;transform:scale(.9);transition:1.2s;background:radial-gradient(circle at 50% 30%,#541526,#260810 55%,#10070A)}
+section>*{flex-shrink:0;max-width:440px}
+section>:first-child{margin-top:auto}section>:last-child{margin-bottom:auto}
+section.on{opacity:1;visibility:visible;transform:none}
+section.out{transform:scale(1.25)}
+h1,h2,.en{font-family:'Cormorant Garamond',serif;direction:ltr;color:var(--c);font-weight:400;line-height:1.2}
+h1{font-size:2.5rem;letter-spacing:.06em}h2{font-size:2rem;margin-bottom:20px}
+button{font:500 1rem Tajawal,sans-serif;color:var(--i);background:#3A0C1Bcc;border:1px solid var(--g);border-radius:40px;padding:12px 26px;min-height:48px;cursor:pointer}
+button:active{transform:scale(.95)}button:focus-visible{outline:2px solid var(--i);outline-offset:3px}
+.next{margin-top:28px}
+.door{width:170px;height:240px;border:3px solid var(--g);border-radius:90px 90px 0 0;position:relative;perspective:600px;background:radial-gradient(#fff3d6,#C49A55 40%,#3A0C1B);box-shadow:0 0 60px #C49A5588;margin-bottom:24px}
+.door i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(100deg,#3A0C1B,#541526,#260810);border:1px solid var(--g);transition:1.6s;transform-origin:left;left:0;border-radius:85px 0 0 0}
+.door i+i{left:50%;transform-origin:right;border-radius:0 85px 0 0}
+.open i{transform:rotateY(-105deg)}.open i+i{transform:rotateY(105deg)}
+.items{display:flex;flex-direction:column;gap:18px;width:100%;perspective:700px}
+.item{width:100%;border-radius:18px;padding:22px;background:linear-gradient(135deg,#ffffff18,#C49A5512);box-shadow:0 14px 30px #0008;animation:f 5s ease-in-out infinite;color:var(--c)}
+.item:nth-child(2){animation:t 6s ease-in-out infinite}.item:nth-child(3){animation:f 7s -2s ease-in-out infinite reverse}
+@keyframes f{50%{translate:0 -9px}}@keyframes t{50%{transform:rotateY(12deg)}}
+.item.read{box-shadow:0 0 24px #C49A5566}
+.paper{background:linear-gradient(#F5EBDD,#e8d6b8);color:#3A0C1B;font-weight:500;border-radius:6px;padding:24px;transform-origin:top;animation:u 1s both;box-shadow:0 0 50px #C49A5566;white-space:pre-line}
+@keyframes u{from{opacity:0;transform:perspective(800px) rotateX(-90deg)}}
+dialog{margin:auto;width:min(90vw,420px);background:none;border:0;text-align:center;direction:rtl;overflow:auto;max-height:90dvh}
+dialog::backdrop{background:#10070Ae8}dialog button{margin-top:16px;color:var(--i)}
+.path{border-right:1px solid var(--g);padding-right:20px;text-align:right}
+.path button{display:block;margin:14px 0}.path p{animation:u 1s both;color:var(--c)}
+.tiles{display:grid;grid-template-columns:repeat(3,42px);gap:3px;direction:ltr;margin-bottom:22px}
+.tiles b{height:42px;background:linear-gradient(135deg,#fff0c8,#C49A55 45%,#7a5626);opacity:0}
+.on .tiles b{animation:a 2s var(--d) both}
+@keyframes a{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(200deg)}to{opacity:1}}
+.line{margin-bottom:12px;opacity:0}.on .line{animation:r 1.8s var(--d) both}
+@keyframes r{from{opacity:0;filter:blur(8px);translate:0 14px}to{opacity:1}}
+.gift{width:190px;height:170px;position:relative;border:0;background:none;padding:0;margin:30px 0;animation:f 4s ease-in-out infinite}
+.gift i{position:absolute;left:10px;right:10px;bottom:0;height:120px;background:linear-gradient(90deg,transparent 43%,#541526 43% 57%,transparent 57%),linear-gradient(120deg,#7a5626,#fff0c8 30%,#C49A55 55%,#6b4a1f);border-radius:6px;box-shadow:0 20px 60px #C49A5577}
+.gift i+i{left:0;right:0;bottom:118px;height:34px;transition:1.4s}
+.gift.go i+i{transform:translateY(-70px) rotate(-18deg)}.gift.go{filter:drop-shadow(0 0 40px #ffe2a0)}
+#top{position:fixed;z-index:5;top:max(12px,env(safe-area-inset-top));left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;direction:ltr}
+#top button{padding:4px 14px;min-height:40px}
+#dots{display:flex;gap:8px}#dots i{width:8px;height:8px;rotate:45deg;border:1px solid var(--g)}#dots i.f{background:var(--c)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style></head><body>
+<canvas></canvas>
+<nav id="top"><button id="back" aria-label="الفصل السابق">‹</button><div id="dots"></div><button id="snd" aria-label="الصوت">♪ off</button></nav>
+
+<section>
+<div class="door" id="door"><i></i><i></i></div>
+<h1>THE MISSING PIECE</h1><p class="en">A little world created just for you</p>
+<p>شوشتيي، فيه حاجة صغيرة نفسي أقولك عليها...</p>
+<button id="enter">ادخلي عالمك ♡</button>
+</section>
+<section><h2>The Room of Words</h2><p>المسي كل قطعة</p><div class="items" id="words"></div><button class="next">كمّلي</button></section>
+<section><h2>The Truth</h2><p>تلات رسايل مقفولة</p><div class="items" id="letters"></div><button class="next">كمّلي</button></section>
+<section><h2>The Promise Garden</h2><div class="path" id="garden"></div><button class="next">كمّلي</button></section>
+<section><div class="tiles" id="tiles"></div><div id="heart"></div><button class="next">فيه آخر حاجة</button></section>
+<section id="last"><h2>For You</h2><p id="hint">افتحي الهدية</p><button class="gift" id="gift" aria-label="افتحي الهدية"><i></i><i></i></button>
+<div id="final" hidden><div class="paper" id="letter"></div><p class="en">Some things are worth taking care of. And you are one of them.</p><p class="en">Made with love, by Omar.</p><button id="again">افتحي الرسالة مرة تانية</button></div></section>
+<dialog id="box"><div class="paper"></div><button>اقفلي</button></dialog>
+
+<script>
+const $=s=>document.querySelector(s),S=[...document.querySelectorAll('section')];
+const words=["عارفة يا شوشتيي، أنا مش عامل المكان ده عشان أقولك كلمتين وخلاص... أنا عامل كل تفصيلة فيه عشان أوصلك إحساس ساعات مش بعرف أعبّر عنه بالكلام.","إنتِ مش مجرد شخص بحبه، إنتِ إنسانة غالية عندي جدًا، ووجودك في حياتي فارق معايا أكتر ما تتخيلي.","نفسي أكون جنبك في الأيام الحلوة والصعبة، وأشاركك تفاصيل حياتنا، وأفضل أختارك كل يوم."];
+const letters=["أنا عارف إن طريقتي امبارح كانت غلط، وعارف إن كلامي بعصبية ضايقك. مفيش مبرر لده، وأنا آسف بجد.","آخر حاجة أتمناها إني أكون سبب في زعلك. إنتِ غالية عندي جدًا، ومش عايز حبي ليكي يبقى مجرد كلام حلو.","نفسي أتعلم أسمعك أكتر، وأفهمك قبل ما أتعصب، وأخليكي تحسي إنك مع شخص بيقدّر مشاعرك وبيحترمها."];
+const promises=["أوعدك إني أحاول أكون أهدى في كلامي.","أوعدك إني أسمعك وأحترم زعلك حتى لو مش فاهمه من أول مرة.","أوعدك إني ماعتبرش إن الحب لوحده كفاية من غير اهتمام واحترام.","ونفسي أفضل أتعلم إزاي أكون الشخص اللي يضيف لحياتك راحة وفرحة."];
+const heart=["شوشتيي...","أنا مش هطلب منك تنسي زعلك في لحظة، ولا هقولك إن كام كلمة كفاية تصلح اللي حصل.","أنا بس عايزك تعرفي إني فاهم إني غلطت، وإن زعلك فارق معايا.","أنا بحبك بجد، ونفسي أكون جنبك العمر كله، مش بالكلام بس، لكن باهتمامي وطريقتي واحترامي ليكي.","إنتِ غالية عندي، وتستاهلي مني أحسن من كده."];
+const final=`إلى شوشتيي...
+
+لو كنت أقدر أحط جوا الهدية دي كل الحب اللي جوايا ليكي، مكنش هيكفيها مكان.
+
+أنا آسف على كل كلمة ضايقتك بيها، وعلى الطريقة اللي اتكلمت بيها امبارح.
+
+مش عايزك تصدقي كلامي لمجرد إني بقوله، عايز الأيام الجاية تثبتلك إني أقدر أكون أحنّ وأهدى وأحسن معاكي.
+
+نفسي نكمل حكايتنا، ونعيش تفاصيل كتير حلوة سوا، وأفضل الشخص اللي تلاقي عنده احترام واهتمام وأمان.
+
+بحبك يا شوشتيي.
+
+عمر ❤️`;
+
+let ac,master,on=false,cur=0;
+function note(f,len,vol,delay=0){if(!on)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+len*.3);g.gain.linearRampToValueAtTime(0,t+len);o.connect(g).connect(master);o.start(t);o.stop(t+len)}
+const chords=[[220,262,330],[175,220,262],[196,247,294],[165,196,247]];let n=0;
+function pad(){chords[n++%4].forEach((f,i)=>note(f,7,.04,i*.3))}
+function sound(v){on=v;if(v&&!ac){const A=window.AudioContext||window.webkitAudioContext;ac=new A;master=ac.destination;setInterval(pad,5500)}if(ac)v?ac.resume():ac.suspend();if(v)pad();$('#snd').textContent=v?'♪ on':'♪ off'}
+$('#snd').onclick=()=>sound(!on);
+const chime=()=>{note(660,1.2,.07);note(990,1.4,.04,.1)};
+
+function go(i){S[cur].classList.remove('on');S[cur].classList.toggle('out',i>cur);cur=i;S[i].classList.remove('out');S[i].classList.add('on');S[i].scrollTop=0;
+S.forEach((s,k)=>s.inert=k!==i);$('#back').style.visibility=i?'visible':'hidden';
+$('#dots').innerHTML=S.map((_,k)=>`<i class="${k<=i?'f':''}"></i>`).join('');chime()}
+$('#back').onclick=()=>{if(!cur)return;go(cur-1);if(!cur)$('#door').classList.remove('open')};
+document.querySelectorAll('.next').forEach(b=>b.onclick=()=>go(cur+1));
+$('#enter').onclick=()=>{if($('#door').classList.contains('open'))return;sound(true);$('#door').classList.add('open');burst(80);setTimeout(()=>go(1),1700)};
+
+function cards(id,data,names){data.forEach((text,i)=>{const b=document.createElement('button');b.className='item';b.textContent=names[i];b.onclick=()=>{b.classList.add('read');$('#box .paper').textContent=text;$('#box').showModal();chime()};$(id).append(b)})}
+cards('#words',words,['✦ مراية دهب','◈ لوح إزاز','❖ مفتاح صغير']);
+cards('#letters',letters,['✉ اعتراف','✉ اللي جوايا','✉ اللي نفسي فيه']);
+$('#box button').onclick=()=>$('#box').close();
+promises.forEach((t,i)=>{const b=document.createElement('button');b.textContent='❀ نوّري الخطوة '+['الأولى','التانية','التالتة','الرابعة'][i];b.onclick=()=>{const p=document.createElement('p');p.textContent=t;b.replaceWith(p);burst(25);chime()};$('#garden').append(b)});
+for(let i=0;i<9;i++){const t=document.createElement('b');t.style.cssText=`--x:${(i%3-1)*120||60}px;--y:${(Math.floor(i/3)-1)*140||-90}px;--d:${i==4?5:i*.4}s`;$('#tiles').append(t)}
+heart.forEach((t,i)=>{const p=document.createElement('p');p.className='line';p.textContent=t;p.style.setProperty('--d',1+i*3+'s');$('#heart').append(p)});
+
+function reveal(){$('#final').hidden=false;const l=$('#letter');l.textContent=final;l.style.animation='none';l.offsetWidth;l.style.animation='';l.scrollIntoView({behavior:'smooth'})}
+$('#gift').onclick=function(){if(this.classList.contains('go'))return;this.classList.add('go');burst(150);chime();setTimeout(()=>{this.hidden=true;$('#hint').hidden=true;reveal()},1800)};
+$('#again').onclick=()=>{chime();reveal()};
+
+const cv=$('canvas'),x=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,P=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}size();onresize=size;
+const dust=()=>({x:Math.random()*W,y:Math.random()*H,vx:Math.random()*.3-.15,vy:-Math.random()*.4-.1,r:Math.random()*1.6+.4,l:1e9});
+for(let i=0;i<(still?20:W<600?55:110);i++)P.push(dust());
+function burst(k){if(still)return;for(let i=0;i<k;i++){const a=Math.random()*7,s=Math.random()*5+1;P.push({x:W/2,y:H/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:Math.random()*2+1,l:60+Math.random()*60})}}
+(function draw(){x.clearRect(0,0,W,H);x.fillStyle='#E8C58A';P=P.filter(p=>p.l-->0);for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.l>1e8){if(p.y<0)p.y=H;p.x=(p.x+W)%W}x.globalAlpha=Math.min(.7,p.l/60);x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}if(!still)requestAnimationFrame(draw)})();
+go(0);
+</script></body></html>
